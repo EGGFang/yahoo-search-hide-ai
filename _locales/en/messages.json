@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Yahoo Search: Hide AI Summaries"
+  },
+  "extShortName": {
+    "message": "Hide Yahoo AI Summaries"
+  },
+  "extDescription": {
+    "message": "Hides AI summaries in Yahoo search results and the “Explore AI summaries” box on the side."
+  }
+}

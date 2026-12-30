@@ -1,0 +1,12 @@
+/* Keep the regular results in the neighboring lists. */
+ol.searchCenterTop:has(> li:only-child > .genAiSum:only-child),
+.dd.genAiSum,
+.dd.genAiDD:has(.ai-summary-text) {
+  display: none !important;
+}
+
+/* Collapse the right-column card when it contains only AI suggestions. */
+.buzzTrendingNow:has(> .uds:only-child > .ai-entry-summary-list:only-child),
+.ai-entry-summary-list {
+  display: none !important;
+}

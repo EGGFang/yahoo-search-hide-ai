@@ -1,0 +1,55 @@
+# Push a tag like v1.0.1 (matching manifest.json) to publish a release.
+# flozium.com reads the newest release within 15 minutes.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check the tag matches manifest.json
+        run: |
+          v=$(python -c "import json; print(json.load(open('manifest.json'))['version'])")
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then echo "manifest.json is $v but the tag is $GITHUB_REF_NAME"; exit 1; fi
+
+      - name: Build Chromium and Firefox packages
+        run: python build.py
+
+      - name: Sign for Firefox (optional, needs AMO API keys)
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        if: env.WEB_EXT_API_KEY != ''
+        run: |
+          mkdir -p ff && cd ff && unzip -q "../dist/yahoo-search-hide-ai-firefox-$VERSION.zip"
+          npx --yes web-ext@8 sign --channel unlisted --artifacts-dir ../web-ext-artifacts
+          cp ../web-ext-artifacts/*.xpi "../dist/yahoo-search-hide-ai-firefox-$VERSION.xpi"
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          python - <<'PY'
+          import os, re
+          v = os.environ["VERSION"]
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(rf"^## v?{re.escape(v)}\b.*?$(.*?)(?=^## |\Z)", text, re.S | re.M)
+          open("notes.md", "w", encoding="utf-8").write((m.group(1).strip() if m else f"v{v}") +
+              "\n\nInstall guide / 安裝說明: https://flozium.com/en/extensions/yahoo-search-hide-ai\n")
+          PY
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes-file notes.md

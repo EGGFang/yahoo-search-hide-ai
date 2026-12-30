@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "Yahoo 搜尋－隱藏 AI 摘要"
+  },
+  "extShortName": {
+    "message": "Yahoo 隱藏 AI 摘要"
+  },
+  "extDescription": {
+    "message": "隱藏 Yahoo 奇摩搜尋結果的 AI 摘要與側欄的「探索 AI 摘要」。"
+  }
+}
