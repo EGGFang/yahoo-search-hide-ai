@@ -18,6 +18,8 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
+<p align="center"><img src="docs/compare.png" alt="Search results without and with the extension" width="860"></p>
+
 > **Interface language:** English and Traditional Chinese. The extension has no settings or panel; its name and description follow your browser language.
 
 ## What it hides

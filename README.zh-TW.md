@@ -17,6 +17,8 @@
   <a href="CHANGELOG.md">更新紀錄</a>
 </p>
 
+<p align="center"><img src="docs/compare.png" alt="未安裝與安裝後的搜尋結果" width="860"></p>
+
 > **介面語言：** 英文、繁體中文。這個擴充功能沒有設定頁或面板，名稱和說明會跟著瀏覽器的語言。
 
 ## 會隱藏什麼
